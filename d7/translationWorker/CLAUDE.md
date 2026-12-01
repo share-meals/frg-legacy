@@ -6,7 +6,7 @@ BullMQ consumer that translates food pantry fields via LibreTranslate and writes
 
 1. Listens on the `"d7 food pantry translation"` Redis queue (MQ Redis, not d7 cache Redis)
 2. Receives jobs with `{pantryId, language, name, notes, hours}`
-3. Translates each field via LibreTranslate (`name` as plain text, `notes` as markdown-to-HTML roundtrip, `hours[].notes` as plain text)
+3. Translates `notes` (markdown-to-HTML roundtrip) and `hours[].notes` (plain text) via LibreTranslate. `name` is copied verbatim: names are proper nouns and machine translation mangles them
 4. Creates or updates the translation in Directus's `foodPantries_translations` junction table
 
 ## Job producer

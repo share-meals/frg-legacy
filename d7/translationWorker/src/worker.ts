@@ -113,9 +113,12 @@ async function processJob(job: Job<JobPayload>): Promise<void> {
     job.log(`${getNow()} - translating pantry ${pantryId} to ${language}`);
 
     // Translate fields
-    const translatedName = name ? await translate(name, language) : null;
+    // Names are proper nouns (organization / program names). Machine translation
+    // mangles them ("The Red Door Place" -> "La Puerta Roja"), and guests need to
+    // match the name on the sign, so keep the English name verbatim in every language.
+    const translatedName = name ?? null;
     job.updateProgress(25);
-    job.log(`${getNow()} - translated name`);
+    job.log(`${getNow()} - kept name verbatim`);
 
     const translatedNotes = notes?.trim() ? await translateMarkdown(notes, language) : null;
     job.updateProgress(50);
